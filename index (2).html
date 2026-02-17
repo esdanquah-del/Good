@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feminist Theory & Rhetoric – Exam Flashcards</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #7c3aed;
+    --primary-light: #a78bfa;
+    --primary-dark: #5b21b6;
+    --accent: #ec4899;
+    --accent-light: #f9a8d4;
+    --bg: #0f0a1e;
+    --card-bg: #1a1035;
+    --card-border: #2d1f5e;
+    --text: #f0ebff;
+    --text-muted: #a89dc7;
+    --green: #10b981;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #1a0a3d 0%, #2d0a5e 50%, #1a0a3d 100%);
+    border-bottom: 1px solid var(--card-border);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .header-title { font-size: 1.1rem; font-weight: 700; background: linear-gradient(90deg, #a78bfa, #f9a8d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .header-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .header-stats { display: flex; gap: 16px; }
+  .stat { text-align: center; }
+  .stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary-light); }
+  .stat-lbl { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+
+  /* ── Mode Tabs ── */
+  .mode-bar {
+    background: #120c28;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 24px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .mode-tab {
+    padding: 12px 18px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .mode-tab.active { color: var(--primary-light); border-bottom-color: var(--primary-light); }
+  .mode-tab:hover:not(.active) { color: var(--text); }
+
+  /* ── Main ── */
+  main { flex: 1; padding: 24px; max-width: 900px; margin: 0 auto; width: 100%; }
+
+  /* ── FLASHCARD MODE ── */
+  #mode-flashcard { display: block; }
+  .fc-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .fc-progress-bar { flex: 1; height: 6px; background: var(--card-border); border-radius: 999px; overflow: hidden; }
+  .fc-progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 999px; transition: width .4s; }
+  .fc-counter { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; }
+
+  .card-scene { perspective: 1200px; width: 100%; height: 340px; margin-bottom: 24px; cursor: pointer; }
+  .card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.4,2,.6,1); }
+  .card-scene.flipped .card-inner { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 32px;
+    text-align: center;
+  }
+  .card-front {
+    background: linear-gradient(135deg, #1e1050, #2a1060);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 0 40px rgba(124,58,237,.15);
+  }
+  .card-back {
+    background: linear-gradient(135deg, #0e2040, #1a1060);
+    border: 1px solid #1e3a7a;
+    transform: rotateY(180deg);
+    box-shadow: 0 0 40px rgba(236,72,153,.15);
+  }
+  .card-label {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--primary-light); margin-bottom: 16px;
+  }
+  .card-back .card-label { color: var(--accent-light); }
+  .card-text { font-size: 1.05rem; line-height: 1.65; color: var(--text); max-height: 240px; overflow-y: auto; }
+  .card-text::-webkit-scrollbar { width: 4px; }
+  .card-text::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 2px; }
+  .card-hint { position: absolute; bottom: 16px; font-size: 0.72rem; color: var(--text-muted); }
+
+  .fc-controls { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    padding: 11px 24px; border-radius: 12px; font-size: 0.85rem; font-weight: 600;
+    border: none; cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 6px;
+  }
+  .btn-icon { width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 1.2rem; justify-content: center; }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--card-border); }
+  .btn-ghost:hover { background: var(--card-bg); color: var(--text); }
+  .btn-green { background: #065f46; color: #6ee7b7; border: 1px solid #059669; }
+  .btn-green:hover { background: #047857; }
+  .btn-red { background: #7f1d1d; color: #fca5a5; border: 1px solid #b91c1c; }
+  .btn-red:hover { background: #991b1b; }
+  .btn-yellow { background: #78350f; color: #fcd34d; border: 1px solid #d97706; }
+  .btn-yellow:hover { background: #92400e; }
+
+  /* ── QUIZ MODE ── */
+  #mode-quiz { display: none; }
+  .quiz-q { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+  .quiz-q-num { font-size: 0.72rem; color: var(--primary-light); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+  .quiz-q-text { font-size: 1rem; font-weight: 600; line-height: 1.5; margin-bottom: 20px; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media(max-width: 520px){ .quiz-options { grid-template-columns: 1fr; } }
+  .quiz-opt {
+    padding: 13px 16px; border-radius: 11px; border: 1px solid var(--card-border);
+    background: #160d38; color: var(--text); font-size: 0.88rem; line-height: 1.4;
+    cursor: pointer; text-align: left; transition: all .18s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary-light); background: #1e1050; }
+  .quiz-opt.correct { background: #064e3b; border-color: var(--green); color: #6ee7b7; }
+  .quiz-opt.wrong { background: #450a0a; border-color: var(--red); color: #fca5a5; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-explanation { margin-top: 14px; padding: 12px 16px; background: #0c1a30; border-radius: 10px; font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; display: none; }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; gap: 10px; }
+  .quiz-score { font-size: 0.85rem; color: var(--text-muted); }
+  .quiz-score span { color: var(--primary-light); font-weight: 700; }
+
+  /* ── MATCH MODE ── */
+  #mode-match { display: none; }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  @media(max-width: 560px){ .match-grid { grid-template-columns: 1fr; } }
+  .match-card {
+    padding: 14px; border-radius: 12px; border: 2px solid var(--card-border);
+    background: var(--card-bg); cursor: pointer; font-size: 0.82rem; line-height: 1.45;
+    min-height: 64px; display: flex; align-items: center; transition: all .18s;
+  }
+  .match-card:hover:not(.matched) { border-color: var(--primary-light); background: #1e1050; }
+  .match-card.selected { border-color: var(--accent); background: #2a0a20; }
+  .match-card.matched { border-color: var(--green); background: #064e3b; color: #6ee7b7; opacity: .6; cursor: default; }
+  .match-card.wrong-flash { border-color: var(--red); background: #450a0a; animation: flash .4s; }
+  @keyframes flash { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .match-status { text-align: center; font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
+
+  /* ── LIST MODE ── */
+  #mode-list { display: none; }
+  .list-search { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text); font-size: 0.9rem; margin-bottom: 18px; outline: none; }
+  .list-search:focus { border-color: var(--primary-light); }
+  .list-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+  .list-term { padding: 14px 18px; font-weight: 600; font-size: 0.9rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .list-term:hover { background: #1e1050; }
+  .list-chevron { color: var(--text-muted); transition: transform .25s; font-size: 0.8rem; }
+  .list-def { padding: 0 18px; font-size: 0.85rem; line-height: 1.6; color: var(--text-muted); max-height: 0; overflow: hidden; transition: max-height .3s, padding .3s; }
+  .list-item.open .list-def { max-height: 600px; padding: 0 18px 14px; }
+  .list-item.open .list-chevron { transform: rotate(180deg); }
+  .list-category { font-size: 0.68rem; color: var(--primary-light); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; margin: 20px 0 8px; }
+
+  /* ── Result screen ── */
+  .result-screen { text-align: center; padding: 40px 20px; }
+  .result-emoji { font-size: 4rem; margin-bottom: 16px; }
+  .result-title { font-size: 1.8rem; font-weight: 800; background: linear-gradient(90deg, var(--primary-light), var(--accent-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+  .result-score { font-size: 1rem; color: var(--text-muted); margin-bottom: 28px; }
+  .result-score strong { color: var(--text); }
+
+  /* ── Misc ── */
+  .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; background: rgba(124,58,237,.2); color: var(--primary-light); border: 1px solid rgba(124,58,237,.3); margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="header-title">✊ Feminist Theory & Rhetoric</div>
+    <div class="header-sub">Exam Flashcard Set • 42 Terms</div>
+  </div>
+  <div class="header-stats">
+    <div class="stat"><div class="stat-val" id="stat-mastered">0</div><div class="stat-lbl">Mastered</div></div>
+    <div class="stat"><div class="stat-val" id="stat-reviewing">0</div><div class="stat-lbl">Reviewing</div></div>
+    <div class="stat"><div class="stat-val">42</div><div class="stat-lbl">Total</div></div>
+  </div>
+</header>
+
+<div class="mode-bar">
+  <button class="mode-tab active" onclick="switchMode('flashcard')">🃏 Flashcards</button>
+  <button class="mode-tab" onclick="switchMode('quiz')">🧠 Quiz</button>
+  <button class="mode-tab" onclick="switchMode('match')">🔗 Match</button>
+  <button class="mode-tab" onclick="switchMode('list')">📋 All Terms</button>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  FLASHCARD MODE                                               -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="mode-flashcard">
+  <div class="fc-progress">
+    <div class="fc-progress-bar"><div class="fc-progress-fill" id="fc-bar" style="width:0%"></div></div>
+    <div class="fc-counter" id="fc-counter">1 / 42</div>
+  </div>
+
+  <div class="card-scene" id="card-scene" onclick="flipCard()">
+    <div class="card-inner" id="card-inner">
+      <div class="card-face card-front">
+        <div class="card-label">Term / Question</div>
+        <div class="card-text" id="fc-question"></div>
+        <div class="card-hint">click to reveal answer</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">Answer</div>
+        <div class="card-text" id="fc-answer"></div>
+        <div class="card-hint">rate yourself below</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-controls">
+    <button class="btn btn-red" onclick="rate('again')">😬 Again</button>
+    <button class="btn btn-yellow" onclick="rate('hard')">🤔 Hard</button>
+    <button class="btn btn-green" onclick="rate('got-it')">✅ Got it!</button>
+  </div>
+  <div style="display:flex;justify-content:center;gap:12px;margin-top:16px;">
+    <button class="btn btn-ghost" onclick="prevCard()">← Prev</button>
+    <button class="btn btn-ghost" onclick="shuffleCards()">🔀 Shuffle</button>
+    <button class="btn btn-ghost" onclick="nextCard()">Next →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  QUIZ MODE                                                    -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="mode-quiz">
+  <div id="quiz-container"></div>
+  <div class="quiz-nav">
+    <div class="quiz-score">Score: <span id="quiz-score-val">0</span> / <span id="quiz-total-val">0</span></div>
+    <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQ()" style="display:none">Next Question →</button>
+    <button class="btn btn-ghost" onclick="startQuiz()">🔄 Restart Quiz</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  MATCH MODE                                                   -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="mode-match">
+  <div class="match-status" id="match-status">Match each term with its definition! 🎯</div>
+  <div class="match-grid" id="match-grid"></div>
+  <div style="text-align:center"><button class="btn btn-primary" onclick="startMatch()">🔄 New Round</button></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  LIST MODE                                                    -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="mode-list">
+  <input class="list-search" type="text" placeholder="🔍 Search terms..." oninput="filterList(this.value)" />
+  <div id="list-container"></div>
+</div>
+
+</main>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════
+const cards = [
+  { cat:"Core Concepts", q:"Define feminism", a:"A political, social, and cultural movement and ideology advocating for equal rights and opportunities for all genders, challenging systemic patriarchy, and seeking to end sexist oppression. It recognizes that gender inequality is structural, not natural." },
+  { cat:"Core Concepts", q:"Explain the three waves of feminism and date them", a:"1st Wave (~1840s–1920s): focused on legal rights, especially suffrage and property rights. 2nd Wave (1960s–1980s): expanded to workplace equality, reproductive rights, and sexuality. 3rd Wave (1990s–2000s): embraced intersectionality, challenged universal womanhood, and reclaimed identity. (A 4th wave is sometimes cited, beginning ~2012, focused on online activism and #MeToo)." },
+  { cat:"Core Concepts", q:"What is the public sphere and what scholar famously theorized it?", a:"The public sphere is a realm of social life where citizens discuss common concerns, form public opinion, and participate in democratic discourse—distinct from state and market. Jürgen Habermas famously theorized it in The Structural Transformation of the Public Sphere (1962/1989), though his model has been critiqued for excluding women, non-white people, and the working class." },
+  { cat:"Core Concepts", q:"What is counterpublicity / what are counterpublics?", a:"Counterpublics are parallel discursive arenas created by subordinated groups excluded from the dominant public sphere. Nancy Fraser theorized them as spaces where marginalized people formulate counter-discourses and oppositional identities. Examples: abolitionist circles, women's rights conventions, Black press. They both withdraw from and contest the dominant sphere." },
+  { cat:"Core Concepts", q:"What is patriarchy?", a:"Patriarchy is a social system in which men hold primary power and privilege in political, economic, social, and familial institutions. It is structural and systemic, not simply individual sexism—it is built into laws, norms, language, and cultural practices that subordinate women and non-binary people." },
+  { cat:"Core Concepts", q:"Explain terministic screens", a:"A concept from Kenneth Burke: language itself acts as a 'terministic screen'—the terms we use filter and shape what we see, highlighting some aspects of reality while hiding others. Different terminologies reveal different aspects of the same phenomenon. Applied to feminist rhetoric: gendered language frames who counts as a citizen, speaker, or leader." },
+  { cat:"Core Concepts", q:"Explain the idea of strategic essentialism as it applies to abolition petitions", a:"Strategic essentialism (Spivak) means temporarily embracing an essentialized group identity for political ends, even while rejecting essentialism in theory. Abolitionist women appealed to their essential 'womanhood'—maternal morality, purity—to claim a right to speak on slavery, using the very gender norms that constrained them as a platform for political participation." },
+  { cat:"Core Concepts", q:"What is the promiscuous audience?", a:"A 'promiscuous audience' is a mixed-gender, mixed-race audience—one that was considered improper or scandalous for women to address in the 19th century. Speaking to such audiences challenged the separate spheres ideology. When women like the Grimkés addressed promiscuous audiences, it was itself a radical rhetorical act." },
+  { cat:"Core Concepts", q:"Explain the jeremiad as a rhetorical form", a:"A jeremiad is a long lament or prophetic discourse calling a community to repentance for straying from its moral covenant, warning of divine punishment, and promising redemption if the people return to their principles. Named after the prophet Jeremiah. African American women like Maria Stewart used the jeremiad to condemn slavery by invoking America's own founding ideals." },
+  { cat:"Core Concepts", q:"What is Republican Motherhood as defined by historian Linda Kerber?", a:"Republican Motherhood (Kerber, Women of the Republic, 1980): the post-Revolutionary ideology that assigned women the civic role of raising virtuous, patriotic citizens—especially sons—who would sustain the republic. It gave women a political function without granting them political rights, confining their civic participation to the domestic sphere." },
+  { cat:"Movement Studies", q:"Who offered a leader-centered approach to movement studies?", a:"Leland Griffin offered an early leader-centered approach, focusing on the rhetoric of identifiable leaders within social movements. This approach privileged elite, visible voices and tended to overlook grassroots and marginalized participants." },
+  { cat:"Movement Studies", q:"Whose account of movement studies privileged the perspective of the critic?", a:"Herbert Simons's approach privileged the critic's perspective, framing movement rhetoric primarily in terms of how leaders use persuasion to achieve strategic goals—centering the analytical gaze of the rhetorical critic rather than movement participants." },
+  { cat:"Movement Studies", q:"Who argued that a social movement is 'A progression of human behavior which must be understood in temporal as well as in spatial terms'?", a:"Charles J. Stewart (with Craig Allen Smith & Robert E. Denton) offered this definition, emphasizing that movements unfold over time and across geographic space—they are dynamic processes, not static events." },
+  { cat:"Zaeske & Petitions", q:"In 'Signatures of Citizenship,' how does Zaeske say white abolitionist women bypassed suffrage to participate in the public sphere?", a:"Zaeske argues that white abolitionist women used the congressional petition as a loophole: petitioning was a constitutional right not explicitly denied to women. By circulating and signing anti-slavery petitions, they entered political discourse without claiming formal suffrage, making their voices heard in Congress and constructing a form of proto-citizenship." },
+  { cat:"Zaeske & Petitions", q:"How does Zaeske move beyond leader-centered movement studies in her article 'Signatures of Citizenship'?", a:"Zaeske recovers the collective, anonymous labor of ordinary women—not famous leaders—showing how thousands of women who signed petitions were themselves rhetorical agents. She foregrounds the grassroots, embodied practice of signature-gathering as political rhetoric, centering participants rather than elite spokespeople." },
+  { cat:"Zaeske & Petitions", q:"What does Joan Scott mean when she says gender is a category of and for analysis?", a:"Scott argues in 'Gender: A Useful Category of Historical Analysis' (1986) that gender is not just a description of biological difference but a primary way of signifying relationships of power. It is an analytical lens (for analysis) that historians must use to understand how power is organized, and also a category that societies themselves deploy (and for analysis) to justify hierarchies." },
+  { cat:"Campbell & Genre", q:"What does Campbell mean when she says that both gender and genre are socially constructed?", a:"Campbell argues that neither gender (what it means to be a woman/man) nor genre (rhetorical forms like the essay or the speech) are natural or fixed—both emerge from social practices, expectations, and power relations. Women's rhetoric created new hybrid genres because existing genres encoded masculine norms that excluded or constrained women." },
+  { cat:"Campbell & Genre", q:"Summarize Campbell's thesis sentence in her 'Gender and Genre' essay", a:"Campbell's central claim is that women's rights advocates in the 19th century faced a 'double bind': to speak publicly was to violate feminine norms, yet to remain silent was to accept oppression. In response, they developed a distinctive feminine style—a new genre—that transformed their constraint into rhetorical resources." },
+  { cat:"Campbell & Genre", q:"What are the characteristics of feminine style according to Campbell?", a:"Feminine style (Campbell) includes: personal tone and anecdote rather than abstract argument; inductive structure (building from experience to conclusion); audience as co-creators of meaning; emphasis on relationships and empathy; use of consciousness-raising techniques; and appeals to experience rather than authority. It emerged as a response to women's exclusion from public platforms." },
+  { cat:"Key Figures", q:"Who was Maria Stewart?", a:"Maria W. Stewart (1803–1879) was an African American abolitionist, activist, and the first American-born woman to lecture publicly to mixed-gender audiences (1832–33). She used the jeremiad to condemn both slavery and racism, and challenged Black men to rise up. She grounded her right to speak in religious authority and scripture." },
+  { cat:"Key Figures", q:"Who was Sojourner Truth?", a:"Sojourner Truth (c.1797–1883), born Isabella Baumfree, was an enslaved woman who escaped and became a leading abolitionist and women's rights advocate. She is best known for the 'Ain't I a Woman?' speech (1851, Akron). She used her body—her size, her voice, her enslaved past—as rhetorical evidence against both racism and sexism." },
+  { cat:"Key Figures", q:"How does historian Nell Painter understand the gap between Sojourner Truth the woman and Sojourner Truth the symbol?", a:"Nell Painter (Sojourner Truth: A Life, A Symbol, 1996) argues that the historical Truth—complex, illiterate, often contradictory—was repeatedly transformed into a symbol shaped by others' needs. The famous 'Ain't I a Woman?' speech was transcribed years later by Frances Gage in dialect Truth didn't use. Painter urges us to examine who constructs symbols and why." },
+  { cat:"Key Figures", q:"Who was Frances Ellen Watkins Harper?", a:"Frances Ellen Watkins Harper (1825–1911) was a free Black poet, abolitionist, suffragist, and one of the most prolific African American authors of the 19th century. She gave hundreds of lectures, used poetry as rhetorical protest, and explicitly addressed the intersection of race, gender, and class. Her 1866 speech 'We Are All Bound Up Together' is foundational." },
+  { cat:"Key Figures", q:"What does Harper mean when she says 'we are all bound up together'?", a:"Harper argued that the fates of Black people and white women—and of Black women at their intersection—are interconnected. Oppression of any group weakens all. She called white women to recognize that their suffrage claims could not be won at the expense of Black people's rights; justice must be intersectional and mutually liberatory." },
+  { cat:"Key Figures", q:"Who was Elizabeth Cady Stanton?", a:"Elizabeth Cady Stanton (1815–1902) was a primary architect of the 19th century women's rights movement. She co-organized the Seneca Falls Convention (1848) and drafted the Declaration of Sentiments. Later in her career she became increasingly racist, opposing the 15th Amendment because it enfranchised Black men before white women." },
+  { cat:"Key Figures", q:"Who was Mary Church Terrell?", a:"Mary Church Terrell (1863–1954) was an African American activist, educator, and co-founder of the NAACP. She navigated both the suffrage and civil rights movements, challenging white suffragists to address racism. She delivered speeches in German, French, and English at international conferences, using her eloquence to model Black women's intellectual equality." },
+  { cat:"Key Figures", q:"Who was Ida B. Wells?", a:"Ida B. Wells (1862–1931) was a journalist, anti-lynching crusader, suffragist, and co-founder of the NAACP. She used investigative journalism as rhetoric to expose the racial terrorism of lynching, challenging both the myth of Black male criminality and the complicity of white women in racial violence. She was marginalized by white suffragists." },
+  { cat:"Key Figures", q:"Who were Sarah and Angelina Grimké?", a:"Southern-born sisters who became leading abolitionists and women's rights advocates. Angelina (1805–1879) and Sarah (1792–1873) Grimké broke taboos by speaking publicly to promiscuous audiences about slavery. Their rhetoric was based on lived witness as slaveholders' daughters. Sarah's 'Letters on the Equality of the Sexes' (1838) is an early feminist manifesto." },
+  { cat:"Historical Context", q:"Summarize women's rights before the Civil War", a:"Before the Civil War, women had virtually no legal existence separate from their husbands (coverture): they could not vote, own property after marriage, keep their wages, have custody of children, or sign contracts. Higher education was largely closed. Women could not testify in court or serve on juries. Free Black women faced compounded oppression of both race and gender." },
+  { cat:"Historical Context", q:"According to the cult of true womanhood (historian Barbara Welter), what are the 4 cardinal virtues of true womanhood?", a:"Barbara Welter ('The Cult of True Womanhood,' 1966) identifies four virtues: Piety (religiosity), Purity (sexual chastity), Submissiveness (deference to male authority), and Domesticity (the home as woman's proper sphere). This ideology was used to confine middle-class white women, exclude working-class and non-white women from 'true womanhood,' and deny women public life." },
+  { cat:"Historical Context", q:"How were women's rights conventions rhetorical acts?", a:"Women's rights conventions (like Seneca Falls, 1848) were themselves performative rhetoric: by assembling publicly, women enacted their claim to citizenship and public voice. The physical gathering, the resolutions passed, the speeches delivered, and the press coverage generated all contributed to constructing a movement and claiming public space for women." },
+  { cat:"Historical Context", q:"What famous document is the Declaration of Sentiments modeled after?", a:"The Declaration of Sentiments (Seneca Falls, 1848), primarily authored by Elizabeth Cady Stanton, is modeled after the Declaration of Independence (1776). It mimics its structure: 'We hold these truths to be self-evident, that all men and women are created equal.' This was a deliberate rhetorical strategy—holding America accountable to its own founding principles." },
+  { cat:"Historical Context", q:"Is it possible to draw a straight line from Seneca Falls to suffrage? Why or why not?", a:"No. The 'straight line' narrative is a myth of progress. The movement was fractured by race (white suffragists excluded or betrayed Black women), class, and strategy. There were long periods of dormancy, major defeats, and internal conflicts (e.g., over the 14th and 15th Amendments). The wave metaphor itself oversimplifies what was a discontinuous, contested, and intersectionally divided struggle." },
+  { cat:"Historical Context", q:"What is the relationship between abolition and suffrage?", a:"Abolition and suffrage were deeply intertwined: many early women's rights advocates came to feminism through abolitionism, learning organizing skills and rhetorical tools. But the movements also split bitterly after the Civil War over the 14th and 15th Amendments—whether to support Black male suffrage ahead of women's suffrage—revealing the racial fault lines of the suffrage movement." },
+  { cat:"Amendments", q:"Explain the 14th, 15th, and 19th Amendments", a:"14th Amendment (1868): granted citizenship and equal protection to 'all persons born or naturalized in the U.S.'—but its Section 2 introduced the word 'male' into the Constitution for the first time, excluding women from the suffrage protections. 15th Amendment (1870): prohibited denial of the vote based on race, color, or previous servitude—enfranchising Black men but not women of any race. 19th Amendment (1920): prohibited denial of the vote based on sex—but enforcement remained weak, especially for Black women in the South until the Voting Rights Act (1965)." },
+  { cat:"Scholars & Texts", q:"What is Rebecca Traister's thesis?", a:"In All the Single Ladies (2016), Traister argues that single women—women who delay or forgo marriage—have historically been and continue to be a powerful social, economic, and political force. When women are not defined by marriage, they reshape norms, drive social change, and constitute a significant voting and cultural bloc. Singlehood is not failure; it is a site of women's power." },
+  { cat:"Scholars & Texts", q:"How does Dicker define the waves of feminist activism?", a:"Rory Dicker (A History of U.S. Feminisms) uses the wave metaphor to organize feminist history into three main periods but acknowledges the metaphor's limits: it implies neat beginnings and ends, centers white mainstream feminism, and obscures continuity and diversity. Dicker is attentive to women of color, working-class women, and those who worked within, between, and outside the waves." },
+  { cat:"Scholars & Texts", q:"Summarize the problems with the wave metaphor for feminist history", a:"The wave metaphor (1) implies feminism 'disappears' between waves, when activism was continuous; (2) privileges white, middle-class women's concerns as defining each wave; (3) erases the ongoing work of women of color who organized across all periods; (4) creates false breaks between generations; (5) centers the U.S./Western context; (6) suggests a linear narrative of progress that obscures backlash, setbacks, and complexity." },
+  { cat:"Rhetoric & Bodies", q:"How does Frances Ellen Watkins Harper account for a multiplicity of audiences?", a:"Harper was acutely aware that she addressed multiple audiences simultaneously: white Northern abolitionists, white Southern readers, free Black Northerners, and enslaved people who might hear her work. She calibrated appeals, used poetry to reach emotional audiences, and framed arguments to resonate across racial and class lines—making intersectionality a rhetorical strategy, not just a theory." },
+  { cat:"Rhetoric & Bodies", q:"What does the phrase 'all bound up together' mean?", a:"From Harper's 1866 speech: the phrase encapsulates an intersectional politics avant la lettre—the understanding that race, gender, and class oppression are interlocking systems. No group can be fully free while others remain oppressed. White women cannot achieve their liberation on the backs of Black people; Black men cannot claim rights while Black women remain doubly bound." },
+  { cat:"Rhetoric & Bodies", q:"Identify at least 3 ways abolition and suffrage rhetors used their bodies rhetorically", a:"1) Standing before mixed/promiscuous audiences was itself a bodily claim to public space and equal citizenship. 2) Sojourner Truth's body—her size, strength, and bared arm—was offered as evidence against racist and sexist stereotypes. 3) Women circulated petitions door-to-door, their physical labor of signature-gathering was embodied political work. 4) Wearing reform dress (bloomers) contested dress as patriarchal control. 5) Marching in suffrage parades staged visible, collective bodily presence as political argument." },
+  { cat:"Rhetoric & Bodies", q:"What is the relationship between abolition and suffrage?", a:"Abolition and suffrage were deeply intertwined: many early women's rights advocates came to feminism through abolitionism, learning organizing skills and rhetorical tools in the movement. But the movements also split bitterly after the Civil War over the 14th and 15th Amendments—revealing the racial fault lines of the suffrage movement when white suffragists like Stanton refused to support Black male suffrage ahead of women's suffrage." },
+];
+
+// ══════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════
+let deck = [...cards];
+let fcIdx = 0;
+let mastered = new Set();
+let reviewing = new Set();
+let quizIdx = 0, quizScore = 0, quizAnswered = false;
+let matchSelected = null, matchMatched = new Set();
+
+// ══════════════════════════════════════════════
+//  MODE SWITCHING
+// ══════════════════════════════════════════════
+function switchMode(m) {
+  ['flashcard','quiz','match','list'].forEach(id => {
+    document.getElementById('mode-'+id).style.display = id===m ? 'block' : 'none';
+  });
+  document.querySelectorAll('.mode-tab').forEach((t,i) => {
+    t.classList.toggle('active', ['flashcard','quiz','match','list'][i] === m);
+  });
+  if(m==='quiz') startQuiz();
+  if(m==='match') startMatch();
+  if(m==='list') buildList();
+}
+
+// ══════════════════════════════════════════════
+//  FLASHCARD MODE
+// ══════════════════════════════════════════════
+function renderCard() {
+  const c = deck[fcIdx];
+  document.getElementById('fc-question').textContent = c.q;
+  document.getElementById('fc-answer').textContent = c.a;
+  document.getElementById('fc-counter').textContent = `${fcIdx+1} / ${deck.length}`;
+  document.getElementById('fc-bar').style.width = `${((fcIdx+1)/deck.length)*100}%`;
+  document.getElementById('card-scene').classList.remove('flipped');
+  updateStats();
+}
+
+function flipCard() {
+  document.getElementById('card-scene').classList.toggle('flipped');
+}
+function nextCard() { if(fcIdx < deck.length-1){ fcIdx++; renderCard(); } }
+function prevCard() { if(fcIdx > 0){ fcIdx--; renderCard(); } }
+function shuffleCards() {
+  deck = [...deck].sort(()=>Math.random()-.5);
+  fcIdx = 0; renderCard();
+}
+function rate(r) {
+  const key = deck[fcIdx].q;
+  if(r==='got-it'){ mastered.add(key); reviewing.delete(key); }
+  else if(r==='hard'){ reviewing.add(key); mastered.delete(key); }
+  else { mastered.delete(key); reviewing.delete(key); }
+  updateStats();
+  nextCard();
+}
+function updateStats() {
+  document.getElementById('stat-mastered').textContent = mastered.size;
+  document.getElementById('stat-reviewing').textContent = reviewing.size;
+}
+renderCard();
+
+// ══════════════════════════════════════════════
+//  QUIZ MODE
+// ══════════════════════════════════════════════
+let quizDeck = [];
+function startQuiz() {
+  quizDeck = [...cards].sort(()=>Math.random()-.5);
+  quizIdx = 0; quizScore = 0; quizAnswered = false;
+  document.getElementById('quiz-score-val').textContent = 0;
+  document.getElementById('quiz-total-val').textContent = 0;
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  if(quizIdx >= Math.min(quizDeck.length, 15)) { showQuizResult(); return; }
+  const correct = quizDeck[quizIdx];
+  let wrongs = quizDeck.filter((_,i)=>i!==quizIdx).sort(()=>Math.random()-.5).slice(0,3);
+  let opts = [correct, ...wrongs].sort(()=>Math.random()-.5);
+
+  document.getElementById('quiz-next-btn').style.display = 'none';
+  quizAnswered = false;
+
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-q">
+      <div class="quiz-q-num">Question ${quizIdx+1} of ${Math.min(quizDeck.length,15)}</div>
+      <div class="quiz-q-text">${correct.q}</div>
+      <div class="quiz-options">
+        ${opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQuiz(this,'${o.q}','${correct.q}')">${truncate(o.a,120)}</button>`).join('')}
+      </div>
+      <div class="quiz-explanation" id="quiz-expl">${correct.a}</div>
+    </div>`;
+}
+
+function answerQuiz(btn, chosen, correct) {
+  if(quizAnswered) return;
+  quizAnswered = true;
+  document.querySelectorAll('.quiz-opt').forEach(b => {
+    b.disabled = true;
+    if(b === btn) b.classList.add(chosen===correct ? 'correct' : 'wrong');
+    // highlight correct answer
+    if(chosen!==correct) {
+      // find the correct button
+      document.querySelectorAll('.quiz-opt').forEach(bb => {
+        if(bb.textContent.trim() && document.getElementById('quiz-expl').textContent.startsWith(bb.textContent.trim().substring(0,20))) bb.classList.add('correct');
+      });
+    }
+  });
+  if(chosen===correct) quizScore++;
+  document.getElementById('quiz-score-val').textContent = quizScore;
+  document.getElementById('quiz-total-val').textContent = quizIdx+1;
+  document.getElementById('quiz-expl').style.display = 'block';
+  document.getElementById('quiz-next-btn').style.display = 'inline-flex';
+}
+
+function nextQuizQ() { quizIdx++; renderQuizQ(); }
+
+function showQuizResult() {
+  const pct = Math.round((quizScore/15)*100);
+  const emoji = pct>=80?'🎉':pct>=60?'💪':'📚';
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="result-screen">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-title">Quiz Complete!</div>
+      <div class="result-score">You scored <strong>${quizScore} / 15</strong> (${pct}%)</div>
+      <button class="btn btn-primary" onclick="startQuiz()">Try Again</button>
+    </div>`;
+  document.getElementById('quiz-next-btn').style.display='none';
+}
+
+function truncate(s, n) { return s.length>n ? s.slice(0,n)+'…' : s; }
+
+// ══════════════════════════════════════════════
+//  MATCH MODE
+// ══════════════════════════════════════════════
+let matchPairs = [];
+function startMatch() {
+  matchSelected = null; matchMatched = new Set();
+  const sample = [...cards].sort(()=>Math.random()-.5).slice(0,6);
+  matchPairs = sample;
+  const terms = sample.map((c,i)=>({id:'t'+i, label: c.q.length>60 ? c.q.slice(0,60)+'…' : c.q, pair:i, side:'term'}));
+  const defs  = sample.map((c,i)=>({id:'d'+i, label: c.a.length>80 ? c.a.slice(0,80)+'…' : c.a, pair:i, side:'def'}));
+  const all = [...terms, ...defs].sort(()=>Math.random()-.5);
+
+  const grid = document.getElementById('match-grid');
+  grid.innerHTML = all.map(item=>`
+    <button class="match-card" id="mc-${item.id}" onclick="selectMatch('${item.id}','${item.pair}','${item.side}')">${item.label}</button>
+  `).join('');
+  document.getElementById('match-status').textContent = 'Match each term with its definition! 🎯';
+}
+
+function selectMatch(id, pair, side) {
+  if(matchMatched.has(id)) return;
+  const el = document.getElementById('mc-'+id);
+
+  if(!matchSelected) {
+    matchSelected = {id, pair, side};
+    el.classList.add('selected');
+    return;
+  }
+  if(matchSelected.id === id) {
+    el.classList.remove('selected');
+    matchSelected = null;
+    return;
+  }
+  // check match
+  const prevEl = document.getElementById('mc-'+matchSelected.id);
+  if(matchSelected.pair === pair && matchSelected.side !== side) {
+    // correct!
+    [el, prevEl].forEach(e => { e.classList.remove('selected'); e.classList.add('matched'); });
+    matchMatched.add(id); matchMatched.add(matchSelected.id);
+    matchSelected = null;
+    if(matchMatched.size === matchPairs.length*2) {
+      document.getElementById('match-status').textContent = '🎉 All matched! Great job!';
+    }
+  } else {
+    // wrong
+    [el, prevEl].forEach(e => { e.classList.add('wrong-flash'); setTimeout(()=>e.classList.remove('wrong-flash','selected'),500); });
+    matchSelected = null;
+  }
+}
+
+// ══════════════════════════════════════════════
+//  LIST MODE
+// ══════════════════════════════════════════════
+function buildList(filter='') {
+  const cats = [...new Set(cards.map(c=>c.cat))];
+  const container = document.getElementById('list-container');
+  const q = filter.toLowerCase();
+  let html = '';
+  cats.forEach(cat => {
+    const items = cards.filter(c => c.cat===cat && (!q || c.q.toLowerCase().includes(q) || c.a.toLowerCase().includes(q)));
+    if(!items.length) return;
+    html += `<div class="list-category">${cat}</div>`;
+    items.forEach((c,i)=>{
+      const uid = cat+i;
+      html += `<div class="list-item" id="li-${uid}">
+        <div class="list-term" onclick="toggleList('li-${uid}')">
+          <span>${c.q}</span><span class="list-chevron">▼</span>
+        </div>
+        <div class="list-def">${c.a}</div>
+      </div>`;
+    });
+  });
+  container.innerHTML = html || '<p style="color:var(--text-muted);text-align:center;padding:20px">No results found.</p>';
+}
+
+function toggleList(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+function filterList(v) { buildList(v); }
+</script>
+</body>
+</html>
